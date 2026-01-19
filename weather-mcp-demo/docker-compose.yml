@@ -1,0 +1,11 @@
+services:
+  mcp-proxy:
+    image: sparfenyuk/mcp-proxy:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./:/app
+    working_dir: /app
+    command: >
+      --host=0.0.0.0 --port=8080 -- python weather_mcp_server.py
+    restart: unless-stopped
